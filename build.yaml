@@ -70,3 +70,30 @@ include:
     shield: lily58_right nice_view_adapter nice_view
     cmake-args: -DZMK_CONFIG=${GITHUB_WORKSPACE}/pandakb_lily58 -DEXTRA_DTC_OVERLAY_FILE=${GITHUB_WORKSPACE}/overlays/pandakb_lily58_right_row2col.overlay
     artifact-name: lily58_pandakb_row2col_right
+  # TEST: sleep-current builds. Same as the normal builds above, but deep sleep
+  # forced on with a 10 s timeout (on battery only; ZMK never sleeps on USB),
+  # so the asleep draw can be measured quickly. Not for daily use.
+  - board: nice_nano_v2
+    shield: corne_left nice_view_adapter nice_view
+    cmake-args: -DZMK_CONFIG=${GITHUB_WORKSPACE}/typeractive -DCONFIG_ZMK_SLEEP=y -DCONFIG_ZMK_IDLE_SLEEP_TIMEOUT=10000
+    artifact-name: sleeptest_corne_typeractive_left
+  - board: nice_nano_v2
+    shield: corne_right nice_view_adapter nice_view
+    cmake-args: -DZMK_CONFIG=${GITHUB_WORKSPACE}/typeractive -DCONFIG_ZMK_SLEEP=y -DCONFIG_ZMK_IDLE_SLEEP_TIMEOUT=10000
+    artifact-name: sleeptest_corne_typeractive_right
+  - board: nice_nano_v2
+    shield: corne_left nice_view_adapter nice_view_clouds
+    cmake-args: -DEXTRA_DTC_OVERLAY_FILE=${GITHUB_WORKSPACE}/overlays/pandakb_corne_nice_view_cs.overlay -DCONFIG_ZMK_SLEEP=y -DCONFIG_ZMK_IDLE_SLEEP_TIMEOUT=10000
+    artifact-name: sleeptest_corne_pandakb_left
+  - board: nice_nano_v2
+    shield: corne_right nice_view_adapter nice_view_clouds
+    cmake-args: -DEXTRA_DTC_OVERLAY_FILE=${GITHUB_WORKSPACE}/overlays/pandakb_corne_nice_view_cs.overlay -DCONFIG_ZMK_SLEEP=y -DCONFIG_ZMK_IDLE_SLEEP_TIMEOUT=10000
+    artifact-name: sleeptest_corne_pandakb_right
+  - board: nice_nano_v2
+    shield: lily58_left nice_view_adapter nice_view_clouds
+    cmake-args: -DCONFIG_ZMK_SLEEP=y -DCONFIG_ZMK_IDLE_SLEEP_TIMEOUT=10000
+    artifact-name: sleeptest_lily58_typeractive_left
+  - board: nice_nano_v2
+    shield: lily58_right nice_view_adapter nice_view_clouds
+    cmake-args: -DCONFIG_ZMK_SLEEP=y -DCONFIG_ZMK_IDLE_SLEEP_TIMEOUT=10000
+    artifact-name: sleeptest_lily58_typeractive_right
