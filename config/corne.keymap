@@ -1,16 +1,18 @@
 /*
- * Corne ZMK keymap: the wired Corne's layout (KEYBOARDS.md, 2026-11-08).
- * Used by both wireless Cornes (PandaKB and Typeractive choc); see build.yaml.
+ * Corne ZMK keymap: the wired Corne's layout (KEYBOARDS.md).
+ * Used by the PandaKB Corne builds (the Typeractive Corne uses typeractive/).
  *
  *   - Layer keys: NAV on R/U, NUM on F/J, SYM on G/H. Tap for the letter.
  *     A layer key only becomes its layer when a key on the other hand or a
  *     thumb is pressed; a same-hand key types the letter right away.
- *   - Flow tap: a layer key pressed within 250 ms of another key is always the
+ *   - Flow tap: a layer key pressed within 175 ms of another key is always the
  *     letter, with no waiting. This is what stops the stutter while typing.
  *   - Right thumbs: Space, Tab (hold FUN), Enter (hold MOUS). Plain Shift.
  *   - Shift + a layer key always types the key, never the layer.
- *   - Combos: B+R toggles NAV, B+F toggles NUM, B+Q toggles MOUS. On those
- *     layers B is the same toggle, so tapping B turns the layer off.
+ *   - Combos (momentary, like the wired Corne): hold Z + R/F/G for NAV/NUM/SYM
+ *     and type with the right hand; hold / + U/J/H for NAV/NUM/SYM and type
+ *     with the left. Letting go of either key drops the layer. On NAV, NUM and
+ *     MOUS, B is a toggle, so tapping B while a combo is held latches the layer.
  * ZMK-only extras on NUM (hold J, then the left hand): Bluetooth profiles 1-3
  * on Z X C, USB/Bluetooth toggle on V, clear the current profile on the Ctrl
  * key, and a bootloader key on each half (Esc position left, \ position right).
@@ -57,7 +59,7 @@
     behaviors {
         // Layer-tap on left-hand letters. The layer only after a 400 ms hold
         // with a right-hand key or a thumb; a left-hand key settles it as the
-        // letter at once. require-prior-idle-ms is ZMK's Flow Tap (250 ms, as on
+        // letter at once. require-prior-idle-ms is ZMK's Flow Tap (175 ms, as on
         // the Lily), quick-tap-ms makes tap-then-hold repeat the letter, and
         // retro-tap types the letter if the key is held past the term and
         // released with nothing else pressed.
@@ -68,7 +70,7 @@
             flavor = "tap-preferred";
             tapping-term-ms = <400>;
             quick-tap-ms = <200>;
-            require-prior-idle-ms = <250>;
+            require-prior-idle-ms = <175>;
             retro-tap;
             bindings = <&mo>, <&kp>;
             hold-trigger-key-positions = <KEYS_R THUMBS>;
@@ -82,7 +84,7 @@
             flavor = "tap-preferred";
             tapping-term-ms = <400>;
             quick-tap-ms = <200>;
-            require-prior-idle-ms = <250>;
+            require-prior-idle-ms = <175>;
             retro-tap;
             bindings = <&mo>, <&kp>;
             hold-trigger-key-positions = <KEYS_L THUMBS>;
@@ -98,27 +100,44 @@
         SHIFT_OR(ret_mous, "Enter or MOUS", &lt MOUS RET, &kp RET)
     };
 
+    // Momentary layer combos (the wired Corne's set, 2026-11-24). No
+    // require-prior-idle-ms, so they work straight after typing.
     combos {
         compatible = "zmk,combos";
-        combo_nav {
+        combo_z_nav {
             timeout-ms = <150>;
-            require-prior-idle-ms = <150>;
-            key-positions = <29 4>;     // B + R
-            bindings = <&tog NAV>;
+            key-positions = <25 4>;   // Z + R
+            bindings = <&mo NAV>;
             layers = <BASE>;
         };
-        combo_num {
+        combo_z_num {
             timeout-ms = <150>;
-            require-prior-idle-ms = <150>;
-            key-positions = <29 16>;    // B + F
-            bindings = <&tog NUM>;
+            key-positions = <25 16>;   // Z + F
+            bindings = <&mo NUM>;
             layers = <BASE>;
         };
-        combo_mous {
+        combo_z_sym {
             timeout-ms = <150>;
-            require-prior-idle-ms = <150>;
-            key-positions = <29 1>;     // B + Q
-            bindings = <&tog MOUS>;
+            key-positions = <25 17>;   // Z + G
+            bindings = <&mo SYM>;
+            layers = <BASE>;
+        };
+        combo_sl_sym {
+            timeout-ms = <150>;
+            key-positions = <34 18>;   // / + H
+            bindings = <&mo SYM>;
+            layers = <BASE>;
+        };
+        combo_sl_nav {
+            timeout-ms = <150>;
+            key-positions = <34 7>;   // / + U
+            bindings = <&mo NAV>;
+            layers = <BASE>;
+        };
+        combo_sl_num {
+            timeout-ms = <150>;
+            key-positions = <34 19>;   // / + J
+            bindings = <&mo NUM>;
             layers = <BASE>;
         };
     };
@@ -131,7 +150,7 @@
             bindings = <
 // ,-----------------------------------------------------.             ,-----------------------------------------------------.
    &gresc     &kp Q      &kp W      &kp E      &r_nav     &kp T          &kp Y      &u_nav     &kp I      &kp O      &kp P      &kp BSPC
-   &kp INS    &kp A      &kp S      &kp D      &f_num     &g_sym         &h_sym     &j_num     &kp K      &kp L      &kp SEMI   &kp SQT
+   &kp MINUS  &kp A      &kp S      &kp D      &f_num     &g_sym         &h_sym     &j_num     &kp K      &kp L      &kp SEMI   &kp SQT
    &kp LCTRL  &kp Z      &kp X      &kp C      &kp V      &kp B          &kp N      &kp M      &kp COMMA  &kp DOT    &kp FSLH   &kp BSLH
 //                                  `--------------------------------'  `--------------------------------'
                                     &kp DEL    &kp LGUI   &kp LSHFT      &kp SPACE  &tab_fun   &ret_mous
@@ -142,11 +161,11 @@
             display-name = "SYM";
             bindings = <
 // ,-----------------------------------------------------.             ,-----------------------------------------------------.
-   &none      &kp EXCL   &kp AT     &kp HASH   &kp DLLR   &kp PRCNT      &kp CARET  &kp AMPS   &kp STAR   &kp LPAR   &kp RPAR   &trans
-   &none      &kp EXCL   &kp AT     &kp LBRC   &kp LPAR   &kp LBKT       &kp RBKT   &kp RPAR   &kp RBRC   &kp LPAR   &kp RPAR   &none
-   &none      &none      &kp EQUAL  &kp PLUS   &kp UNDER  &kp MINUS      &kp MINUS  &kp UNDER  &kp PLUS   &kp EQUAL  &none      &none
+   &none      &kp CARET  &kp AMPS   &kp STAR   &kp LPAR   &kp RPAR       &kp LPAR   &kp RPAR   &none      &none      &none      &trans
+   &kp LS(INS) &kp EXCL  &kp AT     &kp HASH   &kp DLLR   &kp PRCNT      &kp LBRC   &kp RBRC   &none      &none      &none      &none
+   &none      &none      &kp EQUAL  &kp PLUS   &kp UNDER  &kp MINUS      &kp LBKT   &kp RBKT   &none      &none      &none      &none
 //                                  `--------------------------------'  `--------------------------------'
-                                    &kp LPAR   &kp RPAR   &kp CAPS       &trans     &none      &none
+                                    &kp LC(LA(DEL)) &kp LC(LA(END)) &trans  &trans  &none      &none
             >;
         };
 
@@ -179,10 +198,10 @@
             bindings = <
 // ,-----------------------------------------------------.             ,-----------------------------------------------------.
    &none      &kp F1     &kp F2     &kp F3     &kp F4     &kp F5         &none      &none      &none      &none      &none      &trans
-   &none      &kp F6     &kp F7     &kp F8     &kp F9     &kp F10        &none      &kp RSHFT  &kp RCTRL  &kp RALT   &kp RGUI   &none
-   &none      &kp PSCRN  &kp SLCK   &kp PAUSE_BREAK &kp F11 &kp F12      &none      &none      &none      &none      &none      &none
+   &kp INS    &kp F6     &kp F7     &kp F8     &kp F9     &kp F10        &none      &kp RSHFT  &kp RCTRL  &kp RALT   &kp RGUI   &none
+   &kp INS    &kp PSCRN  &kp SLCK   &kp PAUSE_BREAK &kp F11 &kp F12      &none      &none      &none      &none      &none      &none
 //                                  `--------------------------------'  `--------------------------------'
-                                    &none      &none      &trans         &trans     &trans     &none
+                                    &kp PG_UP  &kp PG_DN  &trans         &trans     &trans     &none
             >;
         };
 
