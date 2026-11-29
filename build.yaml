@@ -59,14 +59,15 @@ include:
     shield: lily58_right nice_view_adapter nice_view
     cmake-args: -DZMK_CONFIG=${GITHUB_WORKSPACE}/pandakb_lily58 -DEXTRA_DTC_OVERLAY_FILE=${GITHUB_WORKSPACE}/overlays/pandakb_corne_nice_view_cs.overlay
     artifact-name: lily58_pandakb_right
-  # TEST: PandaKB Lily58 with diodes reversed (row2col). Same as lily58_pandakb_*
-  # except the kscan diode direction; the overlay also carries the CS fix.
+  # PandaKB Corne, stock build for boards for sale: ZMK's stock Corne layout and
+  # stock nice!view, deep sleep on. Uses pandakb_corne/ instead of config/, plus
+  # the PandaKB CS-on-D0 overlay. (corne_pandakb_* above is the user's own layout.)
   - board: nice_nano_v2
-    shield: lily58_left nice_view_adapter nice_view
+    shield: corne_left nice_view_adapter nice_view
     snippet: studio-rpc-usb-uart
-    cmake-args: -DZMK_CONFIG=${GITHUB_WORKSPACE}/pandakb_lily58 -DEXTRA_DTC_OVERLAY_FILE=${GITHUB_WORKSPACE}/overlays/pandakb_lily58_left_row2col.overlay
-    artifact-name: lily58_pandakb_row2col_left
+    cmake-args: -DZMK_CONFIG=${GITHUB_WORKSPACE}/pandakb_corne -DEXTRA_DTC_OVERLAY_FILE=${GITHUB_WORKSPACE}/overlays/pandakb_corne_nice_view_cs.overlay
+    artifact-name: corne_pandakb_stock_left
   - board: nice_nano_v2
-    shield: lily58_right nice_view_adapter nice_view
-    cmake-args: -DZMK_CONFIG=${GITHUB_WORKSPACE}/pandakb_lily58 -DEXTRA_DTC_OVERLAY_FILE=${GITHUB_WORKSPACE}/overlays/pandakb_lily58_right_row2col.overlay
-    artifact-name: lily58_pandakb_row2col_right
+    shield: corne_right nice_view_adapter nice_view
+    cmake-args: -DZMK_CONFIG=${GITHUB_WORKSPACE}/pandakb_corne -DEXTRA_DTC_OVERLAY_FILE=${GITHUB_WORKSPACE}/overlays/pandakb_corne_nice_view_cs.overlay
+    artifact-name: corne_pandakb_stock_right
